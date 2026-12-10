@@ -13,26 +13,12 @@ library(tidyverse)
 library(broom)
 ```
 
-```{r}
-data <- music_streaming_habits_2026
-data
-```
-```{r}
-data|>ggplot(aes(age, daily_listening_minutes))+
-               geom_smooth()
-```
 
-```{r}
-data|>ggplot(aes(subscription, daily_listening_minutes))+
-               geom_point()
-```
-```{r}
-data|>ggplot(aes(platform, songs_per_day))+
-               geom_violin()
-```
 ```{r}
 spotify_songs|> ggplot(aes(tempo,track_popularity))+
   geom_point()
+spotify_songs<-spotify_songs|>
+  distinct(track_id, .keep_all = TRUE)
 ```
 ```{r}
 spotify_songs|> ggplot(aes(danceability,tempo))+
@@ -53,8 +39,9 @@ spotify_songs|> ggplot(aes(playlist_genre ,key))+
 ```{r}
 spotify_songs|> ggplot(aes(loudness ,track_popularity,))+
   geom_smooth()
-spotify_songs|> ggplot(aes(danceability ,tempo, color=playlist_genre))+
-  geom_point(size=.1)
+spotify_songs|> ggplot(aes(date ,color=playlist_genre))+
+  geom_freqpoly()+
+  scale_y_log10()
 ```
 
 ```{r}
@@ -81,16 +68,42 @@ df_avgs|>ggplot(aes(year, avgVol))+
   geom_line()
 df_avgs|>ggplot(aes(year, avgTemp))+
   geom_line()
-df_avgs|>ggplot(aes(year, avgDur))+
-  geom_line()
+df_avgs|>ggplot(aes(year, duration_ms))+
+  geom_smooth()
 df<-songs|>mutate(decade=floor(year/10)*10)
 df<-df|>ungroup()
 df|>ggplot(aes(tempo, danceability, color=as.factor(decade))) +
   geom_smooth()
-
-
-
 ```
+
+```{r}
+
+df_p <- df|>
+  group_by(decade, playlist_genre) |>
+  summarize(n_genre = n()) |>
+  mutate(
+    n_decade_total = sum(n_genre),
+    p_decade_genre = n_genre / n_decade_total
+  ) 
+df_p
+
+df_p |> ggplot(aes(decade, p_decade_genre, fill=playlist_genre))+
+   geom_col()
+
+df_p <- df|>
+  group_by(decade, key) |>
+  summarize(n_key = n()) |>
+  mutate(
+    n_decade_total = sum(n_key),
+    p_decade_key = n_key / n_decade_total
+  ) 
+df_p
+
+df_p |> ggplot(aes(key, p_decade_key, ))+
+   geom_col(position='dodge')+
+  facet_wrap('decade')
+```
+
 
 When you save the notebook, an HTML file containing the code and output will be saved alongside it (click the *Preview* button or press *Ctrl+Shift+K* to preview the HTML file).
 
