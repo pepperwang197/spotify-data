@@ -1,0 +1,58 @@
+```{r}
+library("tidyverse")
+
+df_data <- read_csv("data/spotify_songs.csv")
+df_unique <- df_data |>
+  distinct(track_id, .keep_all = TRUE) |>
+  mutate(
+    release_date = as.Date(track_album_release_date),
+    duration_minutes = duration_ms / 60000
+  ) |>
+  select(-c(track_album_release_date, playlist_name, playlist_id, duration_ms))
+```
+
+```{r}
+df_unique |> glimpse()
+```
+
+```{r}
+df_unique |>
+ggplot(aes(release_date, duration_minutes, color = playlist_genre)) +
+geom_smooth()
+```
+
+```{r}
+df_unique |>
+ggplot(aes(track_popularity, color = playlist_genre)) +
+geom_freqpoly()
+```
+
+```{r}
+df_artist_popularity <- df_unique |>
+  group_by(track_artist) |>
+  summarize(
+    max_popularity = max(track_popularity),
+    mean_popularity = mean(track_popularity),
+    median_popularity = median(track_popularity),
+  )
+
+df_artist_genre <- df_unique |>
+  count(track_artist, playlist_genre) |>
+  group_by(track_artist) |>
+  slice_max(n, n = 1) |>
+  select(-n)
+
+df_artists <- full_join(
+  df_artist_popularity,
+  df_artist_genre
+) |>
+  arrange(desc(mean_popularity))
+
+df_artists |> slice_max(max_popularity, n = 20)
+```
+
+```{r}
+df_artists |>
+  ggplot(aes(mean_popularity, color = playlist_genre)) +
+  geom_freqpoly()
+```
