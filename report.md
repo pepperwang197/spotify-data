@@ -11,6 +11,10 @@ Pepper Wang, Amia Georges, Becca Cramer
     - [Importing and wrangling data](#importing-and-wrangling-data)
     - [Basic info](#basic-info)
     - [EDA!](#eda-1)
+  - [Analysis](#analysis)
+    - [Potential Errors, Uncertainties, and
+      Ambiguities](#potential-errors-uncertainties-and-ambiguities)
+  - [Conclusion](#conclusion)
 
 # Spotify Songs Analysis
 
@@ -126,71 +130,31 @@ df_songs |> glimpse()
     ## $ tempo                    <dbl> 122.036, 99.972, 124.008, 121.956, 123.976, 1…
     ## $ duration_ms              <dbl> 194754, 162600, 176616, 169093, 189052, 16304…
 
-The columns of this dataset are as follows. - `track_id` (string): The
-Spotify ID for the track. - `track_name` (string): The name of the
-track. - `track_artist` (string): The artist of the track. -
-`track_popularity` (integer, 0-100): The popularity of the song, as
-measured by Spotify. It is based, in the most part, on the total number
-of plays the track has had and how recent those plays are. Generally,
-songs that are being played a lot now will have a higher popularity than
-songs that were played a lot in the past. Duplicate tracks (e.g. the
-same track from a single and an album) are rated independently. Artist
-and album popularity is derived mathematically from track popularity. -
-`track_album_name` (string): The name of the album. In case of an album
-takedown, the value may be an empty string. - `track_album_release_date`
-(string): The date the album was first released. - `playlist_name`
-(string): The name of the playlist where the track is included. -
-`playlist_genre` (string): The main genre associated with the playlist
-(e.g., pop, rock, classical). - `playlist_subgenre` (string): A more
-specific subgenre tied to the playlist (e.g., indie pop, punk rock). -
-`danceability` (number, 0-1): Danceability describes how suitable a
-track is for dancing based on a combination of musical elements
-including tempo, rhythm stability, beat strength, and overall
-regularity. A value of 0.0 is least danceable and 1.0 is most
-danceable. - `energy` (number, 0-1): Energy is a measure from 0.0 to 1.0
-and represents a perceptual measure of intensity and activity.
-Typically, energetic tracks feel fast, loud, and noisy. For example,
-death metal has high energy, while a Bach prelude scores low on the
-scale. Perceptual features contributing to this attribute include
-dynamic range, perceived loudness, timbre, onset rate, and general
-entropy. - `loudness` (number, 0-1): The overall loudness of a track in
-decibels (dB). Loudness values are averaged across the entire track and
-are useful for comparing relative loudness of tracks. Loudness is the
-quality of a sound that is the primary psychological correlate of
-physical strength (amplitude). Values typically range between -60 and 0
-db. - `mode` (integer, 0 or 1): Mode indicates the modality (major or
-minor) of a track, the type of scale from which its melodic content is
-derived. Major is represented by 1 and minor is 0. - `speechiness`
-(number, 0-1): Speechiness detects the presence of spoken words in a
-track. The more exclusively speech-like the recording (e.g. talk show,
-audio book, poetry), the closer to 1.0 the attribute value. Values above
-0.66 describe tracks that are probably made entirely of spoken words.
-Values between 0.33 and 0.66 describe tracks that may contain both music
-and speech, either in sections or layered, including such cases as rap
-music. Values below 0.33 most likely represent music and other
-non-speech-like tracks. - `acousticness` (number, 0-1): A confidence
-measure from 0.0 to 1.0 of whether the track is acoustic. 1.0 represents
-high confidence the track is acoustic. - `liveness` (number, 0-1):
-Detects the presence of an audience in the recording. Higher liveness
-values represent an increased probability that the track was performed
-live. A value above 0.8 provides strong likelihood that the track is
-live. - `valence` (number, 0-1): A measure from 0.0 to 1.0 describing
-the musical positiveness conveyed by a track. Tracks with high valence
-sound more positive (e.g. happy, cheerful, euphoric), while tracks with
-low valence sound more negative (e.g. sad, depressed, angry). - `tempo`
-(number): The overall estimated tempo of a track in beats per minute
-(BPM). In musical terminology, tempo is the speed or pace of a given
-piece derived directly from the average beat duration. - `duration_ms`
-(number): The duration of the track in milliseconds. -
-`instrumentalness` (number, 0-1): Predicts whether a track contains no
-vocals. “Ooh” and “aah” sounds are treated as instrumental in this
-context. Rap or spoken word tracks are clearly “vocal”. The closer the
-instrumentalness value is to 1.0, the greater likelihood the track
-contains no vocal content. Values above 0.5 are intended to represent
-instrumental tracks, but confidence is higher as the value approaches
-1.0. - `key` (integer, -1-11): The key the track is in. Integers map to
-pitches using standard Pitch Class notation. E.g. 0 = C, 1 = C♯/D♭, 2 =
-D, and so on. If no key was detected, the value is -1.
+The columns of this dataset are as follows.
+
+| Column Name | Type | Description |
+|:---|:--:|---:|
+| `track_id` | string | The Spotify ID for the track. |
+| `track_name` | string | The name of the track. |
+| `track_artist` | string | The artist of the track. |
+| `track_popularity` | integer, 0-100 | The popularity of the song, as measured by Spotify. It is based, in the most part, on the total number of plays the track has had and how recent those plays are. Generally, songs that are being played a lot now will have a higher popularity than songs that were played a lot in the past. Duplicate tracks (e.g. the same track from a single and an album) are rated independently. Artist and album popularity is derived mathematically from track popularity. |
+| `track_album_name` | string | The name of the album. In case of an album takedown, the value may be an empty string. |
+| `track_album_release_date` | string | The date the album was first released. |
+| `playlist_name` | string | The name of the playlist where the track is included. |
+| `playlist_genre` | string | The main genre associated with the playlist (e.g., pop, rock, classical). |
+| `playlist_subgenre` | string | A more specific subgenre tied to the playlist (e.g., indie pop, punk rock). |
+| `danceability` | number, 0-1 | Danceability describes how suitable a track is for dancing based on a combination of musical elements including tempo, rhythm stability, beat strength, and overall regularity. A value of 0.0 is least danceable and 1.0 is most danceable. |
+| `energy` | number, 0-1 | Energy is a measure from 0.0 to 1.0 and represents a perceptual measure of intensity and activity. Typically, energetic tracks feel fast, loud, and noisy. For example, death metal has high energy, while a Bach prelude scores low on the scale. Perceptual features contributing to this attribute include dynamic range, perceived loudness, timbre, onset rate, and general entropy. |
+| `loudness` | number, 0-1 | The overall loudness of a track in decibels (dB). Loudness values are averaged across the entire track and are useful for comparing relative loudness of tracks. Loudness is the quality of a sound that is the primary psychological correlate of physical strength |
+| `mode` | integer, 0 or 1 | Mode indicates the modality (major or minor) of a track, the type of scale from which its melodic content is derived. Major is represented by 1 and minor is 0. |
+| `speechiness` | number, 0-1 | Speechiness detects the presence of spoken words in a track. The more exclusively speech-like the recording (e.g. talk show, audio book, poetry), the closer to 1.0 the attribute value. Values above 0.66 describe tracks that are probably made entirely of spoken words. Values between 0.33 and 0.66 describe tracks that may contain both music and speech, either in sections or layered, including such cases as rap music. Values below 0.33 most likely represent music and other non-speech-like tracks. |
+| `acousticness` | number, 0-1 | A confidence measure from 0.0 to 1.0 of whether the track is acoustic. 1.0 represents high confidence the track is acoustic. |
+| `liveness` | number, 0-1 | Detects the presence of an audience in the recording. Higher liveness values represent an increased probability that the track was performed live. A value above 0.8 provides strong likelihood that the track is live. |
+| `valence` | number, 0-1 | A measure from 0.0 to 1.0 describing the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative |
+| `tempo` | number | The overall estimated tempo of a track in beats per minute (BPM). In musical terminology, tempo is the speed or pace of a given piece derived directly from the average beat duration. |
+| `duration_ms` | number | The duration of the track in milliseconds. |
+| `instrumentalness` | number, 0-1 | Predicts whether a track contains no vocals. “Ooh” and “aah” sounds are treated as instrumental in this context. Rap or spoken word tracks are clearly “vocal”. The closer the instrumentalness value is to 1.0, the greater likelihood the track contains no vocal content. Values above 0.5 are intended to represent instrumental tracks, but confidence is higher as the value approaches 1.0. |
+| `key` | integer, -1-11 | The key the track is in. Integers map to pitches using standard Pitch Class notation. E.g. 0 = C, 1 = C♯/D♭, 2 = D, and so on. If no key was detected, the value is -1. |
 
 ``` r
 df_unique <- df_songs |>
@@ -227,12 +191,33 @@ df_unique <- df_songs |>
     ## ℹ Please use `recode_values()` instead.
 
 ``` r
-# df_unique |> glimpse()
-
-df_unique |> pull(key) |> levels()
+df_unique |> glimpse()
 ```
 
-    ##  [1] "C"  "C♯" "D"  "D♯" "E"  "F"  "F♯" "G"  "G♯" "A"  "A♯" "B"
+    ## Rows: 28,356
+    ## Columns: 22
+    ## $ track_id          <chr> "6f807x0ima9a1j3VPbc7VN", "0r7CVbZTWZgbTCYdfa2P31", …
+    ## $ track_name        <chr> "I Don't Care (with Justin Bieber) - Loud Luxury Rem…
+    ## $ track_artist      <chr> "Ed Sheeran", "Maroon 5", "Zara Larsson", "The Chain…
+    ## $ track_popularity  <dbl> 66, 67, 70, 60, 69, 67, 62, 69, 68, 67, 58, 67, 67, …
+    ## $ track_album_id    <chr> "2oCs0DGTsRO98Gh5ZSl2Cx", "63rPSO264uRjW1X5E6cWv6", …
+    ## $ track_album_name  <chr> "I Don't Care (with Justin Bieber) [Loud Luxury Remi…
+    ## $ playlist_genre    <chr> "pop", "pop", "pop", "pop", "pop", "pop", "pop", "po…
+    ## $ playlist_subgenre <chr> "dance pop", "dance pop", "dance pop", "dance pop", …
+    ## $ danceability      <dbl> 0.748, 0.726, 0.675, 0.718, 0.650, 0.675, 0.449, 0.5…
+    ## $ energy            <dbl> 0.916, 0.815, 0.931, 0.930, 0.833, 0.919, 0.856, 0.9…
+    ## $ key               <fct> F♯, B, C♯, G, C♯, G♯, F, E, G♯, D, F♯, G♯, C♯, F, F,…
+    ## $ loudness          <dbl> -2.634, -4.969, -3.432, -3.778, -4.672, -5.385, -4.7…
+    ## $ mode              <dbl> 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0…
+    ## $ speechiness       <dbl> 0.0583, 0.0373, 0.0742, 0.1020, 0.0359, 0.1270, 0.06…
+    ## $ acousticness      <dbl> 0.10200, 0.07240, 0.07940, 0.02870, 0.08030, 0.07990…
+    ## $ instrumentalness  <dbl> 0.00e+00, 4.21e-03, 2.33e-05, 9.43e-06, 0.00e+00, 0.…
+    ## $ liveness          <dbl> 0.0653, 0.3570, 0.1100, 0.2040, 0.0833, 0.1430, 0.17…
+    ## $ valence           <dbl> 0.518, 0.693, 0.613, 0.277, 0.725, 0.585, 0.152, 0.3…
+    ## $ tempo             <dbl> 122.036, 99.972, 124.008, 121.956, 123.976, 124.982,…
+    ## $ release_date      <date> 2019-06-14, 2019-12-13, 2019-07-05, 2019-07-19, 201…
+    ## $ decade            <dbl> 2010, 2010, 2010, 2010, 2010, 2010, 2010, 2010, 2010…
+    ## $ duration_minutes  <dbl> 3.245900, 2.710000, 2.943600, 2.818217, 3.150867, 2.…
 
 As each row in the dataset is an instance of a song from a playlist,
 there are many songs that are repeated (especially popular songs, which
@@ -416,7 +401,9 @@ df_features |> glimpse()
 
 ``` r
 df_features |>
-  filter(!feature %in% c("tempo", "loudness", "duration_minutes", "liveness")) |>
+  filter(
+    !feature %in% c("tempo", "loudness", "duration_minutes", "liveness")
+  ) |>
   ggplot(aes(release_date, value)) +
   geom_smooth() +
   facet_wrap(~ feature) +
@@ -463,13 +450,148 @@ df_features |>
 
 ![](report_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
-This graph shows trends in tempo, duration, and loudness over time. On
-average, loudness has increased drastically, with specific points for
-changes in the mid 2000s, where it decreased, about 2008, where loudness
-began to increase again, and in the early to mid 2010s where it began to
-drop again. As seen in the earlier plot as well as this one, duration of
-songs has declined overall over time, but began to decrease much more
-sharply in the early 2010s. Tempo has much larger confidence bands,
-suggesting that it varies greatly or there is not much data. Tempo
-overall has changed drastically over time, decreasing and then
-increasing between the 1980’s and the 2000’s.
+This graph shows trends in tempo, duration, and loudness over time.
+
+- On average, loudness has increased drastically, with specific points
+  for changes in the mid 2000s, where it decreased, about 2008, where
+  loudness began to increase again, and in the early to mid 2010s where
+  it began to drop again.
+- Duration of songs has declined overall over time, but began to
+  decrease much more sharply in the early 2010s.
+- Tempo has much larger confidence bands, suggesting that it varies
+  greatly or there is not much data. Tempo overall has changed
+  drastically over time, decreasing and then increasing between the
+  1980’s and the 2000’s.
+
+``` r
+df_unique |>
+  ggplot(aes(release_date, duration_minutes, color = playlist_genre)) +
+  geom_smooth()
+```
+
+    ## `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'
+
+    ## Warning: Removed 1681 rows containing non-finite outside the scale range
+    ## (`stat_smooth()`).
+
+![](report_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
+
+This is a more detailed version of the release date / duration plot that
+was shown in the previous figure. The shaded confidence band shows 95%
+confidence intervals for the smoothed average at each release date.
+There is high variance in the earlier release dates, as seen with the
+confidence band being much larger. This is most likely due to less data
+available. As we go into the 2010s, this lessens, showing that there is
+more data available.
+
+Seperating out genres from each other, it can be seen that each genre’s
+trend looks slightly different - for example, rap has had the steepest
+drop in duration. However, all genres have had an overall decrease in
+average duration, which began accelerating around 2013.
+
+## Analysis
+
+``` r
+df_features |>
+  filter(
+    !feature %in% c("tempo", "loudness", "duration_minutes", "liveness")
+  ) |>
+  ggplot(aes(release_date, value)) +
+  geom_smooth() +
+  facet_wrap(~ feature) +
+  scale_x_date(
+    breaks = seq(as.Date("1960-01-01"), as.Date("2020-01-01"), by = "10 years"),
+    date_labels = "%Y",
+    limits = as.Date(c("1960-01-01", "2020-01-01"))
+  ) +
+  guides(x = guide_axis(angle = 45))
+```
+
+    ## `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'
+
+    ## Warning: Removed 13674 rows containing non-finite outside the scale range
+    ## (`stat_smooth()`).
+
+![](report_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
+
+Overall, several audio features differ across release date here. The
+largest changes are acousticness, danceability, energy, and valence.
+Acousticness falls from about 4.0 in the early 1960s to about 0.15 by
+1990, then stays within that range, with the highest peaking up at 0.2
+in the late 2010s. Over the entire release date range, danceability
+rises from about 0.45 to about 0.70, and energy rises from about 0.55 to
+0.70. Valence stays near 0.6 until the late 2000s, then begins to drop
+just before 2010.
+
+This means that the recent songs in this dataset sound less positive on
+average, even though they are still danceable and energetic.
+
+Speechiness and Instrumentals stay low around 0.15 throughout the entire
+release date range, though instrumentalness has fluctuations after 2008.
+
+``` r
+df_features |>
+  filter(feature %in% c("tempo", "loudness", "duration_minutes")) |>
+  ggplot(aes(release_date, value)) +
+  geom_smooth() +
+  facet_grid(feature ~ ., scales = "free_y") +
+  scale_x_date(
+    breaks = seq(as.Date("1960-01-01"), as.Date("2020-01-01"), by = "5 years"),
+    date_labels = "%Y",
+    limits = as.Date(c("1960-01-01", "2020-01-01"))
+  ) +
+  guides(x = guide_axis(angle = 45))
+```
+
+    ## `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'
+
+    ## Warning: Removed 6837 rows containing non-finite outside the scale range
+    ## (`stat_smooth()`).
+
+![](report_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
+
+Duration, loudness, and tempo also vary by release year. Average
+duration in milliseconds has a fairly steady rise from about 3.5 minutes
+in the early 1960s to about 4.5 minutes around 1990. Following this, it
+fell to about 3.25, with a sharp decline after 2010. Average loudness
+rises from about -10 dB around 1980 to a -6 - -6.5 db range in the most
+recent decades. Tempo follows a different pattern, decreasing from about
+124 BPM in the 1970s to about 115 BPM in the late 1990s, before
+returning to about 122 BPM.
+
+While this is an interesting trend, taking into account the genre split
+of the dataset helps us draw conclusions. Rock makes up about 90% of the
+tracks from the 60s and 70s, while recent decades are split more evenly.
+Some of the changes in the combined curves above may reflect the genre
+sampled instead of general trends in music. The genre specific plots in
+our EDA show that the drop in duration and increase and loudness appear
+across all genres, so those findings are most likely general music
+trends.
+
+### Potential Errors, Uncertainties, and Ambiguities
+
+There are multiple potential sources of uncertainty. Mainly, because
+this is based on Spotify’s metrics, we can not be fully sure how
+accurate or relevant these calculations are to the actual song. For
+example, Spotify’s popularity score is calculated using an algorithm
+based on a track’s total number of plays and how recently it has been
+played. Because of this, popularity scores are estimates of a track’s
+popularity at the time of data collection instead of historically. Other
+possible issues include duplicate tracks due to popularity across
+playlists and differences in how playlists are categorized by genre.
+
+It is important to note that relationships between release year, audio
+features, and popularity do not necessarily indicate causation. The
+dataset alone cannot establish possible reasons behind the changes seen.
+
+## Conclusion
+
+In conclusion, we reject the null hypothesis. The visible trends support
+the alternative hypothesis that audio features have changed across
+release years.
+
+Our main questions remaining:
+
+- What caused the decrease in song length in the 2010s?
+- What caused the decrease in positive songs in the 2010s? Is this
+  related to events in the world?
