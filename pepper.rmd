@@ -12,12 +12,41 @@ df_unique <- df_data |>
 ```
 
 ```{r}
+df_data |>
+distinct(playlist_name)
+```
+
+```{r}
 df_unique |> glimpse()
 ```
 
 ```{r}
 df_unique |>
+ggplot(aes(playlist_genre)) +
+geom_bar()
+```
+
+```{r}
+df_unique |>
+ggplot(aes(release_date)) +
+geom_histogram()
+```
+
+```{r}
+df_unique |>
 ggplot(aes(release_date, duration_minutes, color = playlist_genre)) +
+geom_smooth()
+```
+
+```{r}
+df_unique |>
+ggplot(aes(duration_minutes, track_popularity, color = playlist_genre)) +
+geom_smooth()
+```
+
+```{r}
+df_unique |>
+ggplot(aes(release_date, loudness, color = playlist_genre)) +
 geom_smooth()
 ```
 
@@ -55,4 +84,54 @@ df_artists |> slice_max(max_popularity, n = 20)
 df_artists |>
   ggplot(aes(mean_popularity, color = playlist_genre)) +
   geom_freqpoly()
+```
+
+```{r}
+df_features <- df_unique |>
+  pivot_longer(
+    cols = c(
+      danceability,
+      energy,
+      loudness,
+      speechiness,
+      acousticness,
+      instrumentalness,
+      liveness,
+      valence,
+      tempo,
+      duration_minutes
+    ),
+    names_to = "feature",
+    values_to = "value"
+  )
+
+df_features |> glimpse()
+```
+
+```{r}
+df_features |>
+  filter(!feature %in% c("tempo", "loudness", "duration_minutes", "liveness")) |>
+  ggplot(aes(release_date, value)) +
+  geom_smooth() +
+  facet_wrap(~ feature) +
+  scale_x_date(
+    breaks = seq(as.Date("1960-01-01"), as.Date("2020-01-01"), by = "10 years"),
+    date_labels = "%Y",
+    limits = as.Date(c("1960-01-01", "2020-01-01"))
+  ) +
+  guides(x = guide_axis(angle = 45))
+```
+
+```{r}
+df_features |>
+  filter(feature %in% c("tempo", "loudness", "duration_minutes")) |>
+  ggplot(aes(release_date, value)) +
+  geom_smooth() +
+  facet_grid(feature ~ ., scales = "free_y") +
+  scale_x_date(
+    breaks = seq(as.Date("1960-01-01"), as.Date("2020-01-01"), by = "5 years"),
+    date_labels = "%Y",
+    limits = as.Date(c("1960-01-01", "2020-01-01"))
+  ) +
+  guides(x = guide_axis(angle = 45))
 ```
